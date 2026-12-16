@@ -1,8 +1,8 @@
 "use strict";
 
-import { fontStyle } from "highmark-markdown";
 import { liveReloadSnippet } from "lively-cli";
 import { pathUtilities, templateUtilities } from "necessary";
+import { stixTwoFontStyle, inconsolataFontStyle } from "highmark-markdown";
 
 import createIndexHTML from "../html/index";
 import createClientHTML from "../html/client";
@@ -19,7 +19,13 @@ const { parseContent } = templateUtilities,
 
 export default function createIndexHTMLOperation(proceed, abort, context) {
   const { client, viewMode, highmarkCSS, highmarkHTML, projectDirectoryName } = context,
-        fontCSS = fontStyle,  ///
+        fontCSS = `
+        
+          ${stixTwoFontStyle}
+          
+          ${inconsolataFontStyle}
+          
+        `,
         indexHTML = createIndexHTML(client),
         clientHTML = createClientHTML(client),
         loadingHTML = createLoadingHTML(client),
